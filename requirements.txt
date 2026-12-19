@@ -1,0 +1,18 @@
+# Recommended Python version: 3.11 (64-bit)
+# Note: After installing, remove headless OpenCV (if pulled transitively)
+# and reinstall GUI opencv-python so cv2.imshow works:
+#   pip uninstall -y opencv-contrib-python-headless opencv-python-headless
+#   pip install --no-deps --force-reinstall opencv-python==4.11.0.86
+# (setup.bat performs these steps automatically.)
+
+numpy==1.26.4
+protobuf==4.25.9
+opencv-python==4.11.0.86
+ultralytics==8.4.193
+mediapipe==0.10.21
+deepface==0.0.96
+tf-keras==2.19.0
+tensorflow==2.19.1
+openpyxl==3.1.2
+streamlit==1.51.0
+plotly==6.5.0
