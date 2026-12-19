@@ -2,9 +2,9 @@
 
 Hệ thống phát hiện, theo dõi và đếm số lượng người ra/vào thời gian thực bằng camera, kết hợp nhận dạng giới tính, ước lượng nhóm tuổi, xuất báo cáo Excel tự động và hiển thị Dashboard trực quan bằng Streamlit.
 
-> **Tải ứng dụng Android (APK — chạy offline bằng ONNX Runtime Mobile):**
-> - **Tải trực tiếp:** [`DemNguoiThongMinh.apk` (v1.0.0, ~44.2 MB)](https://github.com/TaiCute21/PeopleAnalytics-Live/releases/download/v1.0.0-apk/DemNguoiThongMinh.apk)
-> - **Trang Release:** https://github.com/TaiCute21/PeopleAnalytics-Live/releases/tag/v1.0.0-apk
+> **Tải bản cài đặt sẵn (chạy offline bằng ONNX Runtime — không cần cài môi trường):**
+> - **Android (APK):** [`DemNguoiThongMinh.apk` (v1.0.0, ~44.2 MB)](https://github.com/TaiCute21/PeopleAnalytics-Live/releases/download/v1.0.0-apk/DemNguoiThongMinh.apk) — [Trang Release](https://github.com/TaiCute21/PeopleAnalytics-Live/releases/tag/v1.0.0-apk)
+> - **Windows (EXE):** [`DemNguoiThongMinh-Windows.zip` (v1.0.0, ~87.5 MB)](https://github.com/TaiCute21/PeopleAnalytics-Live/releases/download/v1.0.0-win/DemNguoiThongMinh-Windows.zip) — [Trang Release](https://github.com/TaiCute21/PeopleAnalytics-Live/releases/tag/v1.0.0-win) *(giải nén rồi click đúp `DemNguoiThongMinh.exe`)*
 
 ---
 
@@ -227,7 +227,18 @@ Mỗi lần push thay đổi trong `android/` hoặc chạy thủ công tab **Ac
 
 ---
 
-## 9. Cấu trúc thư mục
+## 9. Bản Windows EXE (`desktop_app.py` — ONNX Runtime)
+
+Ngoài bản Python đầy đủ (`main.py` / `run_dashboard.py`), project có thêm bản **Windows EXE siêu gọn** dùng **ONNX Runtime** (`yolov8n.onnx` + `genderage.onnx` + OpenCV Haar Cascade), **không cần cài Python / PyTorch / TensorFlow**:
+
+- **Tải trực tiếp:** [`DemNguoiThongMinh-Windows.zip` (v1.0.0, ~87.5 MB)](https://github.com/TaiCute21/PeopleAnalytics-Live/releases/download/v1.0.0-win/DemNguoiThongMinh-Windows.zip)
+- **Cách dùng:** Giải nén và click đúp `DemNguoiThongMinh\DemNguoiThongMinh.exe`.
+- **Truyền camera/video khác:** `DemNguoiThongMinh.exe 1` hoặc `DemNguoiThongMinh.exe D:\video.mp4`.
+- **Báo cáo Excel:** tự động lưu vào thư mục `reports/` cạnh file `.exe`.
+
+---
+
+## 10. Cấu trúc thư mục
 
 ```text
 PeopleAnalytics-Live/
@@ -237,6 +248,8 @@ PeopleAnalytics-Live/
 │   └── app/src/main/assets/
 │       ├── yolov8n.onnx   # Model phát hiện người (320x320)
 │       └── genderage.onnx # Model nhận dạng giới tính & độ tuổi (96x96)
+├── desktop_app.py         # Bản desktop nhẹ chạy ONNX Runtime (dùng để đóng gói EXE)
+├── app_icon.ico           # Icon Windows cho file EXE
 ├── config.py              # Cấu hình camera, ngưỡng nhận diện, vạch đếm
 ├── main.py                # Chạy trực tiếp bằng cửa sổ OpenCV
 ├── run_dashboard.py       # Khởi chạy Streamlit Dashboard

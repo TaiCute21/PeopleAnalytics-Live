@@ -35,3 +35,6 @@ opencv_cache/
 # Generated files
 *.tmp
 reports/*.xlsx
+build/
+dist/
+*.spec
