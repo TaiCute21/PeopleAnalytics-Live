@@ -2,6 +2,10 @@
 
 Hệ thống phát hiện, theo dõi và đếm số lượng người ra/vào thời gian thực bằng camera, kết hợp nhận dạng giới tính, ước lượng nhóm tuổi, xuất báo cáo Excel tự động và hiển thị Dashboard trực quan bằng Streamlit.
 
+> **Tải ứng dụng Android (APK — chạy offline bằng ONNX Runtime Mobile):**
+> - **Tải trực tiếp:** [`DemNguoiThongMinh.apk` (v1.0.0, ~44.2 MB)](https://github.com/TaiCute21/PeopleAnalytics-Live/releases/download/v1.0.0-apk/DemNguoiThongMinh.apk)
+> - **Trang Release:** https://github.com/TaiCute21/PeopleAnalytics-Live/releases/tag/v1.0.0-apk
+
 ---
 
 ## 1. Tính năng chính
@@ -214,9 +218,9 @@ Thư mục [`android/`](android/) là ứng dụng Android native chạy **AI of
 - **Tính năng app:** đổi camera trước/sau, bật/tắt nhận dạng khuôn mặt, xem thống kê giới tính/độ tuổi/theo giờ, lưu & chia sẻ báo cáo CSV, reset bộ đếm.
 
 ### Cách tải & cài file APK
-1. Mở mục **Releases** trên repo GitHub: `https://github.com/TaiCute21/PeopleAnalytics-Live/releases`
-2. Tải file **`DemNguoiThongMinh.apk`** (được build tự động qua GitHub Actions).
-3. Mở file `.apk` trên điện thoại Android (Android 7.0 trở lên), cho phép cài đặt từ nguồn không xác định và cấp quyền **Camera**.
+1. Tải trực tiếp file APK: [DemNguoiThongMinh.apk (v1.0.0, ~44.2 MB)](https://github.com/TaiCute21/PeopleAnalytics-Live/releases/download/v1.0.0-apk/DemNguoiThongMinh.apk)
+   *(hoặc mở trang [Releases](https://github.com/TaiCute21/PeopleAnalytics-Live/releases/tag/v1.0.0-apk))*
+2. Mở file `.apk` trên điện thoại Android (Android 7.0 trở lên), cho phép cài đặt từ nguồn không xác định và cấp quyền **Camera**.
 
 ### Tự build lại APK trên GitHub Actions
 Mỗi lần push thay đổi trong `android/` hoặc chạy thủ công tab **Actions → Build Android APK → Run workflow**, GitHub sẽ tự build `DemNguoiThongMinh.apk` và xuất bản trong **Artifacts** & **Releases**.
