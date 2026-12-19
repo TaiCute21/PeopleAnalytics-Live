@@ -203,10 +203,36 @@ CAMERA_SOURCE = r"D:\videos\test.mp4"
 
 ---
 
-## 8. Cấu trúc thư mục
+## 8. Ứng dụng Android APK (`Đếm Người Thông Minh`) — ONNX Runtime Mobile
+
+Thư mục [`android/`](android/) là ứng dụng Android native chạy **AI offline trực tiếp trên điện thoại** bằng [ONNX Runtime Mobile](https://onnxruntime.ai/docs/tutorials/mobile/) (`com.microsoft.onnxruntime:onnxruntime-android:1.20.0`), không cần kết nối máy tính:
+
+- **Phát hiện người:** `android/app/src/main/assets/yolov8n.onnx` (`320×320`, xuất từ `yolov8n.pt`, ~12.1 MB).
+- **Phát hiện khuôn mặt:** Google ML Kit Face Detection (`16.1.7`, bundled offline).
+- **Giới tính & độ tuổi:** `android/app/src/main/assets/genderage.onnx` (`96×96`, ~1.3 MB).
+- **Theo dõi & đếm người:** `CentroidTracker` (cổng từ `utils/tracker.py`) đếm `VÀO` / `RA` / `TRONG` qua vạch kẻ dọc.
+- **Tính năng app:** đổi camera trước/sau, bật/tắt nhận dạng khuôn mặt, xem thống kê giới tính/độ tuổi/theo giờ, lưu & chia sẻ báo cáo CSV, reset bộ đếm.
+
+### Cách tải & cài file APK
+1. Mở mục **Releases** trên repo GitHub: `https://github.com/TaiCute21/PeopleAnalytics-Live/releases`
+2. Tải file **`DemNguoiThongMinh.apk`** (được build tự động qua GitHub Actions).
+3. Mở file `.apk` trên điện thoại Android (Android 7.0 trở lên), cho phép cài đặt từ nguồn không xác định và cấp quyền **Camera**.
+
+### Tự build lại APK trên GitHub Actions
+Mỗi lần push thay đổi trong `android/` hoặc chạy thủ công tab **Actions → Build Android APK → Run workflow**, GitHub sẽ tự build `DemNguoiThongMinh.apk` và xuất bản trong **Artifacts** & **Releases**.
+
+---
+
+## 9. Cấu trúc thư mục
 
 ```text
 PeopleAnalytics-Live/
+├── .github/workflows/
+│   └── build-apk.yml      # Tự động build file Android APK trên GitHub Actions
+├── android/               # Mã nguồn app Android "Đếm Người Thông Minh" (ONNX Runtime)
+│   └── app/src/main/assets/
+│       ├── yolov8n.onnx   # Model phát hiện người (320x320)
+│       └── genderage.onnx # Model nhận dạng giới tính & độ tuổi (96x96)
 ├── config.py              # Cấu hình camera, ngưỡng nhận diện, vạch đếm
 ├── main.py                # Chạy trực tiếp bằng cửa sổ OpenCV
 ├── run_dashboard.py       # Khởi chạy Streamlit Dashboard

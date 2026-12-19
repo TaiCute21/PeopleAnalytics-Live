@@ -1,0 +1,63 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "android/**"
+      - ".github/workflows/build-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Build Debug APK (signed with debug key for direct phone install)
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Prepare APK artifact
+        run: |
+          mkdir -p ../dist
+          cp app/build/outputs/apk/debug/app-debug.apk ../dist/DemNguoiThongMinh.apk
+          ls -lh ../dist/DemNguoiThongMinh.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DemNguoiThongMinh-APK
+          path: dist/DemNguoiThongMinh.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-apk
+          name: "Đếm Người Thông Minh v1.0.0 (Android APK)"
+          body: |
+            Bản cài đặt Android (`.apk`) chạy **AI offline trực tiếp trên điện thoại** bằng **ONNX Runtime Mobile**:
+            - `yolov8n.onnx` (phát hiện & đếm người `VÀO` / `RA` / `TRONG`)
+            - `genderage.onnx` + ML Kit Face Detection (nhận dạng giới tính & độ tuổi)
+            - Xuất / chia sẻ báo cáo CSV
+          files: dist/DemNguoiThongMinh.apk
+          make_latest: "true"
